@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "871118306755",
+    "project_id": "relatorios-tornearia",
+    "storage_bucket": "relatorios-tornearia.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:871118306755:android:74647d304cd7c0f814d176",
+        "android_client_info": {
+          "package_name": "com.vagabundogames.relatorio"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCiRqD47uHc6_4lWDbw3hNveUkr9t_4j7g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

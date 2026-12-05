@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.vagabundogames.relatorio'
+    compileSdk 34
+    signingConfigs { debug { storeFile file('debug.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' } }
+    defaultConfig {
+        applicationId "com.vagabundogames.relatorio"
+        minSdk 29
+        targetSdk 34
+        versionCode 18
+        versionName "8.2"
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildTypes { release { minifyEnabled false } }
+}
+dependencies { implementation platform('com.google.firebase:firebase-bom:33.5.1')
+    implementation 'com.google.firebase:firebase-messaging'
+    implementation 'androidx.core:core:1.12.0'
+    implementation 'androidx.webkit:webkit:1.8.0' }
+
+// Só ativa o Firebase nativo (notificações) se o arquivo google-services.json estiver presente.
+if (file('google-services.json').exists()) { apply plugin: 'com.google.gms.google-services' }
