@@ -1,0 +1,38 @@
+name: Build APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Baixar ExcelJS
+        run: curl -L -o app/src/main/assets/exceljs.min.js https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js
+      - name: Baixar JSZip
+        run: curl -L -o app/src/main/assets/jszip.min.js https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js
+      - name: Baixar bibliotecas do Firebase (uso offline)
+        run: |
+          for n in app auth firestore storage functions; do
+            curl -fL -o app/src/main/assets/firebase-$n-compat.js https://www.gstatic.com/firebasejs/10.14.1/firebase-$n-compat.js
+          done
+      - name: Configuração do Firebase (opcional, via Secrets)
+        env:
+          GS_JSON: ${{ secrets.GOOGLE_SERVICES_JSON_B64 }}
+          FB_JS: ${{ secrets.FIREBASE_CONFIG_JS_B64 }}
+        run: |
+          if [ -n "$GS_JSON" ]; then echo "$GS_JSON" | base64 -d > app/google-services.json; fi
+          if [ -n "$FB_JS" ]; then echo "$FB_JS" | base64 -d > app/src/main/assets/firebase-config.js; fi
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RelatorioServico-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
